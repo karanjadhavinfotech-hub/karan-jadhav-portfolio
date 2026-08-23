@@ -171,6 +171,22 @@ const projects = [
     ],
     github: "",
   },
+  {
+    title: "Tic Tac Toe",
+    subtitle: "React.js Game",
+    period: "Aug 2026",
+    description:
+      "A two-player Tic Tac Toe game built with React.js featuring turn management, cell validation, winner detection and game reset functionality.",
+    stack: ["React.js", "JavaScript", "HTML", "CSS"],
+    highlights: [
+      "Implemented two-player turn management.",
+      "Prevents players from selecting an occupied cell.",
+      "Implemented automatic winner detection.",
+      "Added game reset functionality.",
+    ],
+    github: "https://github.com/karanjadhavinfotech-hub/Tic-Tac-Toe",
+    live: "https://tic-tac-toe-virid-tau-56.vercel.app/",
+  },
 ];
 
 const experience = [
@@ -548,7 +564,19 @@ function App() {
                     >
                       View highlights <ChevronRight size={17} />
                     </button>
-                    {project.github ? (
+
+                    {project.live && (
+                      <a
+                        className="project-github"
+                        href={project.live}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <ExternalLink size={16} /> Live Demo
+                      </a>
+                    )}
+
+                    {project.github && (
                       <a
                         className="project-github"
                         href={project.github}
@@ -557,10 +585,6 @@ function App() {
                       >
                         <Github size={16} /> GitHub
                       </a>
-                    ) : (
-                      <span className="project-github disabled">
-                        GitHub link pending
-                      </span>
                     )}
                   </div>
                 </article>
